@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts animation */
+        .heart-bg {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .question-screen {
+            display: block;
+        }
+
+        .answer-screen {
+            display: none;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .heart-icon {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #d81b60;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            position: relative;
+            min-height: 120px;
+            align-items: center;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        #noBtn {
+            background: #ffc1cc;
+            color: #c2185b;
+            position: absolute;
+            transition: all 0.1s ease;
+        }
+
+        #noBtn:hover {
+            background: #ffb3c1;
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #c2185b;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .celebration {
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .question {
+                font-size: 1.5em;
+            }
+            
+            button {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="heart-bg" style="left: 10%; animation-delay: 0s;">💖</div>
+    <div class="heart-bg" style="left: 30%; animation-delay: 2s;">💕</div>
+    <div class="heart-bg" style="left: 50%; animation-delay: 4s;">💗</div>
+    <div class="heart-bg" style="left: 70%; animation-delay: 1s;">💝</div>
+    <div class="heart-bg" style="left: 85%; animation-delay: 3s;">💓</div>
+
+    <div class="container">
+        <div class="question-screen" id="questionScreen">
+            <div class="heart-icon">💝</div>
+            <h1>Hey Beautiful!</h1>
+            <p class="question">Will You Be My Valentine?</p>
+            
+            <div class="button-container" id="buttonContainer">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div class="answer-screen" id="answerScreen">
+            <div class="celebration">🎉💖🎉</div>
+            <h1>I Knew It! 💕</h1>
+            <p class="message">
+                After 10 incredible years together, you still make my heart skip a beat. 
+                You're not just my Valentine today—you're my Valentine every single day.
+                <br><br>
+                Thank you for a decade of love, laughter, and memories. 
+                Here's to forever with you.
+                <br><br>
+                I love you more than words can say. ❤️
+            </p>
+            <div class="celebration">💑✨💫</div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionScreen = document.getElementById('questionScreen');
+        const answerScreen = document.getElementById('answerScreen');
+        const buttonContainer = document.getElementById('buttonContainer');
+
+        let noBtnSize = 1;
+        let yesBtnSize = 1;
+
+        // Make "No" button run away
+        noBtn.addEventListener('mouseenter', () => {
+            const containerRect = buttonContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate max positions to keep button in container
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            
+            // Random position within container
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Shrink "No" button and grow "Yes" button each time
+            noBtnSize *= 0.9;
+            yesBtnSize *= 1.1;
+            
+            noBtn.style.transform = `scale(${noBtnSize})`;
+            yesBtn.style.transform = `scale(${yesBtnSize})`;
+        });
+
+        // Mobile touch support for "No" button
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const containerRect = buttonContainer.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            noBtnSize *= 0.9;
+            yesBtnSize *= 1.1;
+            
+            noBtn.style.transform = `scale(${noBtnSize})`;
+            yesBtn.style.transform = `scale(${yesBtnSize})`;
+        });
+
+        // "Yes" button reveals the message
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            answerScreen.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
